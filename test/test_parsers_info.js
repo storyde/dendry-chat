@@ -53,6 +53,36 @@
       });
     });
 
+    it('should accept and normalise a language tag', function(done) {
+      var content = 'title: My Title\nauthor: Jo Doe\nlanguage: de-de';
+      parse.parseFromContent('info.dry', content, function(err, result) {
+        (!!err).should.be.false;
+        result.language.should.equal('de-DE');
+        done();
+      });
+    });
+
+    it('should not require a language', function(done) {
+      var content = 'title: My Title\nauthor: Jo Doe';
+      parse.parseFromContent('info.dry', content, function(err, result) {
+        (!!err).should.be.false;
+        (result.language === undefined).should.be.true;
+        done();
+      });
+    });
+
+    it('should reject an invalid language tag', function(done) {
+      var content = 'title: My Title\nauthor: Jo Doe\nlanguage: german!';
+      parse.parseFromContent('info.dry', content, function(err, result) {
+        (!!err).should.be.true;
+        err.toString().should.equal(
+          'Error: info.dry line 3: "german!" is not a valid language tag ' +
+          '(expected e.g. en-US).');
+        (result === undefined).should.be.true;
+        done();
+      });
+    });
+
     it('requires the type of content to be "info"', function(done) {
       var content = 'title: My Title\nauthor: Jo Doe';
       parse.parseFromContent('foo.quality.dry', content, function(err, result) {

@@ -22,6 +22,53 @@ To create a playable html/js from a dendry project:
 
 `dendry make-html`
 
+## Translations
+
+A game can be built in several languages. The `source` directory holds the default language. Each translation lives in a directory next to it, named `source_<language tag>`:
+
+```
+my-game/
+  source/              default language
+    info.dry
+    scenes/...
+  source_de-DE/        German
+    scenes/intro.scene.dry
+```
+
+To set this up:
+
+1. Say which language the `source` directory is written in, with a `language` property in `source/info.dry`:
+
+   ```
+   title: My Game
+   author: Jo Doe
+   language: en-US
+   ```
+
+2. Copy a file into the translation directory, keeping its path and file name (`source/scenes/intro.scene.dry` becomes `source_de-DE/scenes/intro.scene.dry`), and translate the texts in it. Files that are not in the translation directory are taken from `source`, so a translation can grow file by file. `info.dry` is only read from `source`.
+
+3. Build with `--lang`:
+
+   | Command | Builds |
+   | --- | --- |
+   | `dendry make-html` | the default language |
+   | `dendry make-html --lang de-DE` | the default language and German |
+   | `dendry make-html --lang de-DE,fr-FR` | the default language, German and French |
+   | `dendry make-html --lang all` | the default language and every `source_*` directory |
+
+   A part of a tag is enough when it fits exactly one directory (`--lang de`). `dendry compile` takes the same option.
+
+What the build writes:
+
+- `out/game.json` is always the default language. With `--lang`, every language also gets `out/game_<tag>.json`.
+- `out/html/core.js` is always the default language. Every language with a known tag also gets `out/html/core.<tag>.js`.
+- `out/html/languages.js` lists the languages of the last build, as `window.dendryLanguages = {"default": "en-US", "available": ["en-US", "de-DE"]}`. A page can read it to decide which `core.<tag>.js` to load. The default template loads `core.js` and does not switch languages on its own.
+- Each compiled game carries its language, available in the browser as `dendryUI.game.language`.
+
+A translation has to keep the structure of the default language: the same file names, section ids, tags, qualities and logic. Only texts change. The build prints a warning when a translation differs in anything else, for example when a section was renamed or a value that conditions compare against (`view-if: player = "org"`) was translated. Text that logic merely stores (`on-arrival: name = "Friends and neighbours"`) may be translated.
+
+`run`, `random-test` and `make-book` use the default language.
+
 
 ## Dendry scene keywords
 
