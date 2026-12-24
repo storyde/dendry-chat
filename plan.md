@@ -1,8 +1,8 @@
 # Plan: multi-language builds for dendry-chat
 
-Status: implemented and tested on a copy of the game. Not committed. The game itself has not been rebuilt yet.
+Status: implemented and tested on a copy of the game. Now committed. The game itself was rebuilt.
 
-All engine changes are in `dendry-chat-2`. `dendry-chat` was not touched.
+All engine changes are now in `dendry-chat`. 
 
 Scope: the engine (`dendry-chat-2`) and the small follow-up changes in a game project (`managecomplexity-9`).
 
@@ -202,7 +202,7 @@ Decided, so not open any more:
 
 ## 7. What is left
 
-1. Rebuild the game with the `dendry-chat-2` CLI (see section 5). The first build recompiles by itself, because `info.dry` changed.
+1. Rebuild the game with the `dendry-chat-2` CLI (see section 5). The first build recompiles by itself, because `info.dry` changed. done, I moved the changes to dendry-chat!
 2. Create `source_de-DE/` and translate the scenes.
 3. Commit the changes in both repositories.
 
